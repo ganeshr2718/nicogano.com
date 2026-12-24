@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Projects - Ganesh Ramachandran</title>
+<meta name="description" content="Research on explaining machine learning models, and a local-first finance tracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M3 2h3v2H5v8h1v2H3zM13 2h-3v2h1v8h-1v2h3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="site"><div><a class="name" href="index.html">Ganesh Ramachandran</a><nav aria-label="Main"><a href="index.html">Home</a><a href="experience.html">Experience</a><a href="achievements.html">Achievements</a><a href="projects.html" aria-current=page>Projects</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+<h1>Projects</h1>
+<p class="rain-text">Things built outside the day job: a finance tracker that keeps its data at home, and research on why models decide what they decide.</p>
+<section id="classifier"><h2>Explaining a Classifier</h2>
+<p>Graduate research at Trent University, with Ashwanthraj Thiagarajan. Python, scikit-learn, XGBoost, SHAP, LIME.</p>
+<h3>A model that is 84.5% accurate and useless</h3>
+<p>Each square is one visit to an online shop, in file order: 12,330 visits, of which 1,908 ended in a purchase. This is the dataset from the research (<a href="https://doi.org/10.24432/C5F88Q">Online Shoppers Purchasing Intention</a>, UCI Machine Learning Repository).</p>
+<div class="pick" id="view"><button aria-pressed="true" data-v="0">what happened</button><button aria-pressed="false" data-v="1">always predict “no sale”</button></div>
+<canvas id="grid" role="img" aria-label="12,330 shop visits drawn as squares, with the 1,908 purchases highlighted"></canvas>
+<p id="say" aria-live="polite">Orange: a purchase. Grey: no purchase.</p>
+<p>So accuracy is the wrong score. The paper compared five models on F1 for the buyers, before and after oversampling them with SMOTE:</p>
+<div class="scroll"><table class="num"><thead><tr><th>Model</th><th>Acc.</th><th>after</th><th>F1</th><th>after</th></tr></thead><tbody>
+<tr><th>Random forest</th><td>0.91</td><td>0.89</td><td>0.64</td><td>0.65</td></tr>
+<tr><th>XGBoost</th><td>0.90</td><td>0.88</td><td>0.63</td><td>0.65</td></tr>
+<tr><th>AdaBoost</th><td>0.89</td><td>0.87</td><td>0.60</td><td>0.64</td></tr>
+<tr><th>Neural net</th><td>0.90</td><td>0.86</td><td>0.58</td><td>0.63</td></tr>
+<tr><th>Logistic reg.</th><td>0.89</td><td>0.89</td><td>0.52</td><td>0.60</td></tr></tbody></table></div>
+<p>F1 rose for all five, and accuracy fell for four. The paper then used SHAP and LIME to show what drove the predictions, and prototyped a language-model step to summarise that for business readers.</p>
+</section>
+<section id="finance"><h2>Finance Tracker</h2>
+<p>A personal web app that puts every bank account on one page. Node.js, Express, Plaid.</p>
+<ul><li>Net worth, spending by category, monthly budgets and recurring bills.</li><li>Fetches only new and changed transactions on each sync.</li><li>Bank logins go to Plaid and never reach the app.</li><li>Runs on your own computer and stores its data in a local file.</li></ul></section>
+
+</main>
+<footer><div><span><a href="mailto:ganeshr11295@gmail.com">Email</a> <a href="https://www.linkedin.com/in/ganeshr2718/">LinkedIn</a> <a href="https://github.com/ganeshr2718">GitHub</a></span><span>No cookies, no trackers.</span><button id="stop" aria-pressed="true">rain</button></div></footer>
+<script src="site.js"></script>
+<script src="grid.js"></script>
+</body>
+</html>
